@@ -26,6 +26,27 @@ RAG_EMBEDDER=stub RAG_LM_PROVIDER=stub \
 
 Отчёт проверки появится в `rag/var/reports/report-<имя_прогона>.md`.
 
+## Плагин dsh-gost для DeepSeek Harness
+
+Тот же граф упакован в DSH-плагин [`dsh-gost`](dsh-gost/README.md): инструменты
+агента (`gost_check`, `gost_contract_check`, `gost_capabilities`, `gost_run`, …),
+страж необратимых мутаций, умения (`gost-index-corpus`, `gost-refresh-freshness`,
+`gost-add-node`), журнал прогонов и вкладка «ГОСТ» в правой панели Web UI.
+
+Установка одной командой (CLI DSH пересылает её pnpm в каталог профиля):
+
+```bash
+dsh plugin --profile web add 'github:simadude/rag-gost-prototype#path:/dsh-gost'
+```
+
+или через GUI: правая панель → **Плагины** → установить по спецификации
+`github:simadude/rag-gost-prototype#path:/dsh-gost`. По умолчанию плагин
+работает с заглушками (офлайн); модель проверки настраивается панелью
+«ГОСТ» → «Модель проверки» на любом OpenAI-совместимом API. Ядро проекта
+(`project/` с нодами и `.venv`) для плагина — это корень воркспейса, в котором
+запущен DSH; пути переопределяются в пользовательском слое профиля
+(`workspaceRoot`, `pythonPath` в [`dsh-gost/cordis.patch.yml`](dsh-gost/cordis.patch.yml)).
+
 ## Что внутри
 
 ```
@@ -41,6 +62,8 @@ rag/
 ├── prove_langgraph.py — протокол доказательства исполнения в графе
 ├── smoke_*.py     — смоуки стражей, изоляции графа, провайдеров
 └── tests/data/    — демо-корпус (7 документов) + демо-решение
+dsh-gost/           — DSH-плагин: инструменты агента, страж мутаций, умения,
+                      панель «ГОСТ», журнал прогонов (см. dsh-gost/README.md)
 docs/               — конституция (принципы), карта нод, регламент тестирования,
                       схема графа (Mermaid/PNG), отчёты о тестированиях
 ```

@@ -1,0 +1,4 @@
+{
+  "title": "GOST",
+  "description": "GOST/STO review over the LangGraph graph: verdicts with quotes and a report, corpus indexing and event-driven refresh, skills, the GOST panel and a run journal. Models — any OpenAI-compatible API (chat and semantic search may be separate services); contract and destructive-mutation guards included."
+}

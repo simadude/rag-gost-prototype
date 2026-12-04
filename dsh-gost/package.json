@@ -1,0 +1,53 @@
+{
+  "name": "dsh-gost",
+  "version": "0.4.0",
+  "description": "ГОСТ-плагин проекта: проверка решений по ГОСТ/СТО через граф LangGraph (вердикты с цитатами и отчёт), индексация и актуализация корпуса по событию, умения DSH, панель «ГОСТ» для человека, журнал прогонов, честный статус контура. Модели — любой OpenAI-совместимый API (чат и эмбеддинги могут быть разными службами); плюс страж контракта и необратимых мутаций.",
+  "private": true,
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "python/**/*.py",
+    "skills",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/client.js && python3 -m py_compile python/rag_bridge.py",
+    "test": "node tests/run.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simadude/rag-gost-prototype.git",
+    "directory": "dsh-gost"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gost",
+    "сто",
+    "rag",
+    "langgraph",
+    "dsh-plugin",
+    "проверка решений",
+    "openai-compatible"
+  ]
+}
