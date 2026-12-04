@@ -52,6 +52,23 @@ CLI DSH пересылает команду pnpm в каталог профил�
 
 Подробности и требования — в [`dsh-gost/README.md`](dsh-gost/README.md).
 
+## Скриншоты
+
+<p align="center">
+  <img src="docs/screenshots/panel-gost.png" width="55%" alt="Вкладка «ГОСТ»: модель проверки, нормативная база, загрузка решения">
+</p>
+<p align="center"><sub>Вкладка «ГОСТ»: модель проверки, нормативная база, «Проверить решение»</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/panel-status.png" width="55%" alt="Служебная секция: ноды графа, внешний контур">
+</p>
+<p align="center"><sub>Служебная секция: ноды графа, умения, статус внешнего контура</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/report-verdicts.png" width="85%" alt="Отчёт проверки: вердикты статус / цитата / комментарий">
+</p>
+<p align="center"><sub>Отчёт проверки: сводный статус и вердикты «статус / цитата / комментарий»</sub></p>
+
 ## Структура репозитория
 
 ```
